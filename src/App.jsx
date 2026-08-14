@@ -20,6 +20,9 @@ function App() {
         setInput('')
     }
 
+    const celsius = (weather.main.temp) - 273.15;
+console.log(Math.round(celsius));
+
     return (
       <div className="w-full min-h-screen text-white px-4 sm:px-8">
   < nav className="w-full py-4 flex flex-wrap justify-between items-center gap-4 mb-10">
@@ -46,7 +49,7 @@ function App() {
     {weather && (
       <WeatherCard
         place={thisLocation}
-        temperature={weather.main.temp}
+        temperature={celsius}
         conditions={weather.weather[0].description}
         humidity={weather.main.humidity}
         windSpeed={weather.wind.speed}
