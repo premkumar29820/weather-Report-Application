@@ -1,4 +1,4 @@
-import { useState, useEffect, useContext } from "react";
+import { useState, useEffect } from "react";
 import FogIc from "../Assets/images/fog.png"
 import SnowIc from "../Assets/images/snow.png"
 import StormIc from "../Assets/images/storm.png"

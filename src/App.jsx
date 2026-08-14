@@ -10,7 +10,6 @@ function App() {
     const {
         weather,
         thisLocation,
-        place,
         setPlace,
         error
     } = useStateContext();

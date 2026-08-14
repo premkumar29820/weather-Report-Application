@@ -1,4 +1,4 @@
-import { useContext, createContext, useState, useEffect } from "react";
+import { useContext, createContext, useState, useEffect,useCallback} from "react";
 import axios from "axios";
 
 const StateContext = createContext();
@@ -6,14 +6,13 @@ const StateContext = createContext();
 export const StateContextProvider = ({ children }) => {
     const [weather, setWeather] = useState("");
     const [place, setPlace] = useState("chennai");
-     const [country, setCountry] = useState("");
     const [thisLocation, setLocation] = useState("");
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(false);
 
    
 
-    const fetchWeather = async () => {
+    const fetchWeather = useCallback(async  () => {
         setLoading(true);
 
         try {
@@ -33,15 +32,15 @@ export const StateContextProvider = ({ children }) => {
         setError("Invalid or missing API key. Check your .env file.");
       } else {
         setError("Something went wrong while fetching the weather. Please try again.");
-      }
+    }
     } finally {
       setLoading(false);
     }
-    };
+    },[place]);
 
     useEffect(() => {
         fetchWeather();
-    }, [place]);
+    }, [ fetchWeather]);
 
     return (
         <StateContext.Provider
@@ -52,7 +51,6 @@ export const StateContextProvider = ({ children }) => {
                 place,
                 error,
                 loading,
-                country,
             }}
         >
             {children}
