@@ -15,7 +15,8 @@ const WeatherCard = ({
     windSpeed,
     iconString,
     country,
-    Pressure
+    Pressure,
+    feelslike,
 }) => {
 
     const [icon, setIcon] = useState("null");
@@ -51,10 +52,10 @@ const WeatherCard = ({
     }, [iconString]);
 
     return (
-      <div className="w-[30rem]  sm:w-[40rem] h-[22rem] glassCard p-6">
+      <div className="w-[30rem]  sm:w-[30rem] h-[28rem] glassCard ">
   <div className="flex justify-center items-center gap-4 mt-10">
     <img src={icon} alt="weather_icon" className="w-16 h-16" />
-    <p className="font-bold text-5xl">{Math.round(temperature)}°C</p>
+    <p className="font-bold text-5xl">{temperature}°C</p>
   </div>
 
   <p className="text-center text-lg font-medium text-white/90 mb-1">
@@ -67,20 +68,23 @@ const WeatherCard = ({
 
 
 
-  <div className="w-full flex gap-4">
-    <div className="flex-1 text-center py-3 rounded-xl bg-blue-800/10 border border-white/20">
+  <div className="w-[70%] mx-auto grid grid-cols-2 gap-4">
+    <div className="text-center py-3 rounded-xl bg-blue-800/10 border border-white/20">
       <p className="text-lg text-white/70">◉ Pressure</p>
       <p className="font-semibold text-lg mt-1">{Pressure}  hPa</p>
     </div>
-    <div className="flex-1 text-center py-3 rounded-xl bg-blue-800/10 border border-white/20">
+    <div  className="text-center py-3 rounded-xl bg-blue-800/10 border border-white/20">
       <p className="text-lg text-white/70">💨 Wind</p>
       <p className="font-semibold text-lg mt-1">{windSpeed} m/s</p>
     </div>
-    <div className="flex-1 text-center py-3 rounded-xl bg-blue-800/10 border border-white/20">
+    <div  className="text-center py-3 rounded-xl bg-blue-800/10 border border-white/20">
       <p className="text-lg text-white/70">💧 Humidity</p>
       <p className="font-semibold text-lg mt-1">{humidity}%</p>
     </div>
-     
+    <div  className="text-center py-3 rounded-xl bg-blue-800/10 border border-white/20">
+      <p className="text-lg text-white/70">🌡️Feels like</p>
+      <p className="font-semibold text-lg mt-1">{ feelslike}°C</p>
+     </div>
   </div>
 </div>
     )
