@@ -59,7 +59,7 @@ const WeatherCard = ({
   </div>
 
   <p className="text-center text-lg font-medium text-white/90 mb-1">
-    {place}, {country}
+   📍 {place}, {country}
   </p>
 
   <p className="text-center text-xl text-white/70  mb-6">
