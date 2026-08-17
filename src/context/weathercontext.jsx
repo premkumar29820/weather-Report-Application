@@ -6,9 +6,11 @@ const StateContext = createContext();
 export const StateContextProvider = ({ children }) => {
     const [weather, setWeather] = useState("");
     const [place, setPlace] = useState("chennai");
+    
     const [thisLocation, setLocation] = useState("");
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(false);
+   
 
    
 

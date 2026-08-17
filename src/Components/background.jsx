@@ -54,7 +54,15 @@ const BackgroundLayout = () => {
     }, [weather]);
 
   return (
-    <img src={image} alt="weather_image" className='h-screen w-full fixed left-0 top-0 -z-[10]' />
+    <div className="fixed left-0 top-0 -z-10 h-screen w-full">
+      <img
+        src={image}
+        alt="weather_image"
+        className="h-full w-full object-cover"
+      />
+      {/* scrim so white text stays readable over any photo */}
+      <div className="absolute inset-0 bg-gradient-to-b from-[#0B1E3D]/70 via-[#0B1E3D]/40 to-[#0B1E3D]/70" />
+    </div>
   )
 }
 
