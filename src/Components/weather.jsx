@@ -66,7 +66,7 @@ const WeatherCard = ({
             </p>
 
 
-            <div className="w-[70%] mx-auto grid grid-cols-2 gap-4">
+            <div className="w-[80%] mx-auto grid grid-cols-2 gap-4">
                 <div className="text-center py-3 rounded-xl bg-blue-800/10 border border-white/20">
                     <p className="text-lg text-white/70">◉ Pressure</p>
                     <p className="font-semibold text-lg mt-1">{Pressure}  hPa</p>
